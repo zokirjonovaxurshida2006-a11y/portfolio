@@ -1,2 +1,17 @@
-# portfolio
-Applied AI, Uzbek NLP and software projects with working examples, tests and notes in Uzbek.
+# Amaliy sun’iy intellekt va dasturlash
+
+O‘zbek tilidagi matnlar, ma’lumotlar tahlili va kundalik vazifalar uchun kichik dasturlar. Har bir loyiha alohida papkada o‘z kodi, namunalari, testlari va ishga tushirish yo‘riqnomasi bilan berilgan.
+
+*Applied AI, Uzbek NLP and software projects with working examples, tests and notes in Uzbek.*
+
+## Loyihalar
+
+| Sana | Loyiha | Vazifasi | Texnologiyalar |
+| --- | --- | --- | --- |
+| 2026-12-21 | [Qisqa](projects/2026-12-21-qisqa/) | Lotin va kirill yozuvidagi o‘zbekcha matndan asosiy gaplarni ajratadi va ular o‘rtasidagi aloqalarni ko‘rsatadi. | JavaScript · TF-IDF · TextRank · SVG |
+
+## Sinab ko‘rish
+
+Loyiha nomiga bosing va uning README faylidagi ko‘rsatmalarga amal qiling. [Qisqa](projects/2026-12-21-qisqa/) uchun repozitoriyni **Code → Download ZIP** orqali yuklab, arxivni oching va loyiha papkasidagi `index.html` faylini brauzerda ishga tushiring.
+
+Loyihalar sun’iy intellekt ko‘magida tayyorlangan.

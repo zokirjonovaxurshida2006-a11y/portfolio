@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Qisqa — O‘zbekcha matn tahlili</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4.1 2.3c-1.3.8-1.5 1.1-1.5 2.1M12 17h.01"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h10v1"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="lines" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h9"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c1.3 6.6 2.4 8 8 9-5.6 1-6.7 2.4-8 9-1.3-6.6-2.4-8-8-9C7.6 11 8.7 9.6 10 3ZM19 2v5m-2.5-2.5h5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><img src="mark.svg" width="36" height="36" alt="">Qisqa</div>
+      <div class="tools">
+        <button id="method"><svg><use href="#help"/></svg>Qanday ishlaydi?</button>
+        <button class="icon" id="theme" aria-label="Tungi rejim" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Matnni qisqartirish</h1>
+      <div class="privacy"><svg><use href="#lock"/></svg>Matningiz qurilmada qoladi</div>
+    </div>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="source-heading">
+        <div class="panel-head">
+          <h2 id="source-heading"><svg><use href="#lines"/></svg>Asl matn</h2>
+          <div class="tools">
+            <div class="select">
+              <select id="examples" aria-label="Namuna matnini tanlang">
+                <option value="" disabled selected>Namuna</option>
+                <option value="trees">Shahar daraxtlari</option>
+                <option value="space">Kosmik kuzatuv</option>
+                <option value="water">Сув тежаш</option>
+              </select><svg><use href="#down"/></svg>
+            </div>
+            <button id="open" title="TXT faylni ochish" aria-label="TXT faylni ochish"><svg><use href="#upload"/></svg>TXT</button>
+            <input id="file" type="file" accept=".txt,text/plain" hidden>
+          </div>
+        </div>
+        <textarea id="source" aria-labelledby="source-heading" spellcheck="false" placeholder="Matn yozing, bu yerga nusxalang yoki TXT fayl oching…"></textarea>
+        <div class="meta"><span id="count"></span><button id="clear"><svg><use href="#close"/></svg>Tozalash</button></div>
+        <div class="control">
+          <div class="length" role="group" aria-label="Xulosa uzunligi">
+            <button id="less" aria-label="Bir gap kamaytirish">−</button>
+            <output id="length">3 gap</output>
+            <button id="more" aria-label="Bir gap qo‘shish">+</button>
+          </div>
+          <button class="primary" id="run" title="Ctrl + Enter"><svg><use href="#spark"/></svg>Qisqartirish</button>
+        </div>
+      </section>
+      <section class="panel result" aria-labelledby="result-heading">
+        <div class="panel-head">
+          <h2 id="result-heading"><svg><use href="#spark"/></svg>Qisqa mazmun</h2>
+          <div class="tools">
+            <button id="copy-summary" aria-label="Xulosani nusxalash" title="Xulosani nusxalash"><svg><use href="#copy"/></svg><span>Nusxalash</span></button>
+            <button id="save" aria-label="Xulosani TXT qilib saqlash" title="TXT qilib saqlash"><svg><use href="#download"/></svg></button>
+          </div>
+        </div>
+        <div id="summary" tabindex="0" aria-label="Xulosa matni"></div>
+        <div id="metrics" hidden>
+          <div class="ring" id="ring"><b id="saved"></b></div>
+          <div><strong id="stats"></strong><div id="change"></div></div>
+        </div>
+      </section>
+    </div>
+    <div class="sr" id="status" role="status"></div>
+    <section class="panel analysis" id="analysis" aria-labelledby="analysis-heading" hidden>
+      <div class="panel-head">
+        <h2 id="analysis-heading">Gaplar xaritasi</h2>
+        <div class="legend"><span>Tanlangan</span><span>Qolgan</span></div>
+      </div>
+      <div class="mapgrid">
+        <div id="map" role="group" aria-label="Gaplar o‘rtasidagi aloqalar"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+      <div class="map-footer">
+        <span id="hint">Bog‘lanishlarni ko‘rish uchun gapni tanlang.</span>
+        <button id="export"><svg><use href="#download"/></svg>Tahlilni JSON qilib olish</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="about" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Qisqa qanday ishlaydi?</h2>
+      <form method="dialog"><button class="icon" aria-label="Yopish"><svg><use href="#close"/></svg></button></form>
+    </div>
+    <p>Qisqa matnni gaplarga ajratadi. So‘zlarni solishtirishda bosh harflar va tutuq belgisining turli shakllarini bir xil deb oladi. Takrorlangan gapdan faqat birinchi nusxani saqlaydi.</p>
+    <p><b>TF-IDF</b> har bir so‘zning vaznini hisoblaydi. Umumiy so‘zlari ko‘p gaplar xaritada bir-biriga bog‘lanadi. <b>TextRank</b> shu aloqalar orqali gaplarga ball beradi.</p>
+    <p>Ilova mazmuni o‘xshash gaplarni kamroq tanlaydi va natijani asl tartibda chiqaradi. Gaplar yetarli bo‘lmasa, xulosa so‘ralganidan qisqaroq chiqadi.</p>
+    <p>Har yangi satr alohida gap hisoblanadi. Dastur ma’nodosh so‘zlarni to‘liq ajrata olmaydi. Muhim tafsilotlarni asl matndan tekshiring.</p>
+    <p><b>Chegara</b> · 30 000 belgi, 180 gap. UTF-8 kodlangan TXT fayllar. Tezkor tugma — Ctrl yoki ⌘ + Enter.</p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
