@@ -8,6 +8,7 @@ O‘zbek tilidagi matnlar, ma’lumotlar tahlili va kundalik vazifalar uchun kic
 
 | Sana | Loyiha | Vazifasi | Texnologiyalar |
 | --- | --- | --- | --- |
+| 2026-12-23 | [Savat](projects/2026-12-23-savat/) | Mahsulotlar narxi va yetkazish haqini hisobga olib, eng arzon xarid rejasini topadi. | JavaScript · Kombinatorika · Web Storage |
 | 2026-12-22 | [Ajrat](projects/2026-12-22-ajrat/) | CSV yozuvlarini manba va guruhlar kesishmaydigan o‘qitish, tekshirish va sinov to‘plamlariga ajratadi. | Python · Union-Find · CSV |
 | 2026-12-21 | [Qisqa](projects/2026-12-21-qisqa/) | Lotin va kirill yozuvidagi o‘zbekcha matndan asosiy gaplarni ajratadi va ular o‘rtasidagi aloqalarni ko‘rsatadi. | JavaScript · TF-IDF · TextRank · SVG |
 

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savat — xarid narxlarini solishtirish</title>
+  <link rel="icon" href="savat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="planner.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="hidden-icons" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="store" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 9l3-6h14l3 6a3.35 3.35 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.35 3.35 0 0 1 2 9ZM9 21v-6h6v6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4.1 2.3c-1.3.8-1.5 1.1-1.5 2.1M12 17h.01"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M5 17H2V5h12v12H9m5-9h4l4 5v4h-2m-4 0h-2"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="savat.svg" width="40" height="40" alt="">Savat</div>
+      <nav aria-label="Sozlamalar">
+        <button id="guide" aria-label="Qo‘llanma"><svg><use href="#help"/></svg><span>Qo‘llanma</span></button>
+        <button class="border" id="shops"><svg><use href="#store"/></svg>Do‘konlar</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Xarid rejangiz</h1>
+        <p>Birlik narxlarini kiriting. Savat eng arzon taqsimotni hisoblaydi.</p>
+      </div>
+      <fieldset id="mode">
+        <legend class="sr">Xarid usuli</legend>
+        <label><input type="radio" name="mode" value="delivery"><svg><use href="#truck"/></svg>Yetkazish</label>
+        <label><input type="radio" name="mode" value="pickup"><svg><use href="#bag"/></svg>Olib ketish</label>
+      </fieldset>
+    </div>
+    <div class="layout">
+      <div class="workspace">
+        <section aria-labelledby="list-title" class="panel">
+          <div class="line panel-title">
+            <h2 id="list-title">Mahsulotlar <span id="number"></span></h2>
+            <button id="add" class="primary"><svg><use href="#plus"/></svg>Mahsulot qo‘shish</button>
+          </div>
+          <div id="items"></div>
+          <div class="line note">
+            <span id="legend"><i></i>Tanlangan narx · so‘m / birlik</span>
+            <button id="clear">Ro‘yxatni tozalash</button>
+          </div>
+        </section>
+        <section class="panel comparison" aria-labelledby="compare-title">
+          <h2 id="compare-title">Hammasi bitta do‘kondan olinsa</h2>
+          <div id="compare"></div>
+        </section>
+      </div>
+      <aside class="panel" aria-label="Eng arzon xarid rejasi">
+        <div id="total" aria-live="polite" aria-atomic="true"></div>
+        <div id="orders"></div>
+        <button id="save" class="border"><svg><use href="#download"/></svg>Ro‘yxatni yuklash · TXT</button>
+      </aside>
+    </div>
+    <footer class="line">
+      <span id="storage"></span>
+      <button id="restore">Namunani tiklash</button>
+    </footer>
+    <p class="notice" id="sample"></p>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="form">
+      <div class="line"><h2 id="title"></h2><button type="button" class="icon close" aria-label="Yopish"><svg><use href="#cross"/></svg></button></div>
+      <div id="fields"></div>
+      <p id="error" role="alert"></p>
+      <div class="line actions">
+        <button type="button" id="delete" class="danger"><svg><use href="#trash"/></svg>O‘chirish</button>
+        <button type="submit" class="primary">Saqlash</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-heading">
+    <div class="line"><h2 id="info-heading">Savat qanday ishlaydi?</h2><button class="icon close" aria-label="Yopish"><svg><use href="#cross"/></svg></button></div>
+    <ol>
+      <li><b>Do‘konlar</b> orqali 1–6 ta sotuvchi nomi va har birining bitta buyurtma uchun yetkazish haqini kiriting.</li>
+      <li>Mahsulot nomini bosing. Hamma do‘konda bir xil birlik uchun narx kiriting. Bo‘sh katak mahsulot yo‘qligini, 0 esa bepul ekanini bildiradi.</li>
+      <li>Har bir mahsulot to‘liq bitta do‘kondan olinadi. Yashil belgi yetkazish haqini ham hisobga olgan holda tanlangan narxni ko‘rsatadi.</li>
+      <li><b>Olib ketish</b> rejimida yetkazish haqi nol bo‘ladi. Yo‘l xarajati, chegirmalar va minimal buyurtma miqdori hisobga olinmaydi.</li>
+    </ol>
+    <p>Narxlar qo‘lda kiritiladi. Boshlang‘ich misoldagi do‘konlar va narxlar shartli. Ilova buyurtma bermaydi.</p>
+  </dialog>
+</body>
+</html>
