@@ -8,6 +8,7 @@ O‘zbek tilidagi matnlar, ma’lumotlar tahlili va kundalik vazifalar uchun kic
 
 | Sana | Loyiha | Vazifasi | Texnologiyalar |
 | --- | --- | --- | --- |
+| 2026-12-26 | [Mezon](projects/2026-12-26-mezon/) | Ikkita sinfli model uchun qaror chegarasini tanlashga yordam beradi va xato bashoratlarni CSV faylga chiqaradi. | JavaScript · F1 · SVG |
 | 2026-12-24 | [Yo‘naltir](projects/2026-12-24-yonaltir/) | O‘zbekcha talaba murojaatlarini besh bo‘limga saralaydi va noaniq xabarlarni operatorga qoldiradi. | Python · TF-IDF · NLP |
 | 2026-12-23 | [Savat](projects/2026-12-23-savat/) | Mahsulotlar narxi va yetkazish haqini hisobga olib, eng arzon xarid rejasini topadi. | JavaScript · Kombinatorika · Web Storage |
 | 2026-12-22 | [Ajrat](projects/2026-12-22-ajrat/) | CSV yozuvlarini manba va guruhlar kesishmaydigan o‘qitish, tekshirish va sinov to‘plamlariga ajratadi. | Python · Union-Find · CSV |

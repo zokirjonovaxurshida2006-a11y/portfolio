@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mezon — qaror chegarasi tahlili</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="analysis.js"></script>
+  <script defer src="example.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.85 2.85 0 1 1 4.5 2.5c-1.3.8-1.7 1.2-1.7 2.5M12 17h.01"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="mark.svg" alt="" width="37" height="37">Mezon</div>
+      <div class="tools">
+        <button id="guide" aria-label="Qo‘llanma"><svg aria-hidden="true"><use href="#help"/></svg><span>Qo‘llanma</span></button>
+        <button id="open" class="primary"><svg aria-hidden="true"><use href="#up"/></svg>CSV ochish</button>
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Qaror chegarasi</h1>
+        <p>Ball chegaraga teng yoki undan yuqori bo‘lsa, model sinfni 1 deb belgilaydi.</p>
+      </div>
+      <div class="source">
+        <svg aria-hidden="true"><use href="#db"/></svg>
+        <div><strong id="dataset"></strong><small id="size"></small></div>
+        <button id="restore" hidden aria-label="Namunaga qaytish" title="Namunaga qaytish"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <section class="metrics" aria-label="Sifat ko‘rsatkichlari">
+      <article class="panel f1"><h2><i></i>F1 balli</h2><strong id="f1"></strong><p>Precision va recall balansi</p></article>
+      <article class="panel precision"><h2><i></i>Precision</h2><strong id="precision"></strong><p id="prec-text"></p></article>
+      <article class="panel recall"><h2><i></i>Recall</h2><strong id="recall"></strong><p id="rec-text"></p></article>
+      <article class="panel accuracy"><h2><i></i>Accuracy</h2><strong id="accuracy"></strong><p id="acc-text"></p></article>
+    </section>
+    <div class="workspace">
+      <section class="panel graph" aria-labelledby="graph-title">
+        <div class="line">
+          <h2 id="graph-title">Chegara va sifat</h2>
+          <div class="controls">
+            <button id="resetBtn" title="0.50 ga qaytarish" aria-label="Chegarani 0.50 ga qaytarish"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            <output id="current" for="range">0.50</output>
+          </div>
+        </div>
+        <div class="legend"><span class="f1"><i></i>F1</span><span class="precision"><i></i>Precision</span><span class="recall"><i></i>Recall</span></div>
+        <div class="plot">
+          <svg id="chart" role="img" aria-label="Qaror chegarasi bo‘yicha F1, precision va recall grafigi"></svg>
+          <input aria-label="Qaror chegarasi" id="range" type="range" min="0" max="100" step="1" value="50">
+        </div>
+        <div class="tip">
+          <div><svg aria-hidden="true"><use href="#target"/></svg><span id="suggestion"></span></div>
+          <button id="best">Qo‘llash</button>
+        </div>
+      </section>
+      <section class="panel matrix" aria-labelledby="matrix-title">
+        <div class="line"><h2 id="matrix-title">Xatolar matritsasi</h2><span class="badge" id="count"></span></div>
+        <table>
+          <caption class="sr">Haqiqiy sinf satrlarda, bashorat ustunlarda</caption>
+          <thead><tr><td>Haqiqiy ↓</td><th scope="col">Bashorat 1</th><th scope="col">Bashorat 0</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td class="hit"><b id="tp"></b>TP</td><td class="miss"><b id="fn"></b>FN</td></tr>
+            <tr><th scope="row">0</th><td class="miss"><b id="fp"></b>FP</td><td class="hit"><b id="tn"></b>TN</td></tr>
+          </tbody>
+        </table>
+        <p class="explain"><b>FP</b> · 0 o‘rniga 1 &nbsp; <b>FN</b> · 1 o‘rniga 0</p>
+        <p id="summary" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </div>
+    <section class="panel errors" aria-labelledby="errors-title">
+      <div class="line">
+        <h2 id="errors-title">Xato bashoratlar <span id="total"></span></h2>
+        <button class="border" id="save"><svg aria-hidden="true"><use href="#down"/></svg>CSV yuklash</button>
+      </div>
+      <fieldset id="filter">
+        <legend class="sr">Xato turi</legend>
+        <label><input type="radio" name="kind" value="all" checked>Barchasi</label>
+        <label><input type="radio" name="kind" value="FP">FP <span id="fp-count"></span></label>
+        <label><input type="radio" name="kind" value="FN">FN <span id="fn-count"></span></label>
+      </fieldset>
+      <table id="mistakes">
+        <caption class="sr">Tanlangan turdagi xato bashoratlar</caption>
+        <thead><tr><th>Satr</th><th>Ball</th><th>Haqiqiy</th><th>Bashorat</th><th>Xato</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+      <p id="empty" hidden>Bu tanlovda xato yo‘q.</p>
+      <div class="line paging" id="paging">
+        <span id="position" role="status"></span>
+        <div class="tools"><button id="prev" class="border">Oldingi</button><button id="next" class="border">Keyingi</button></div>
+      </div>
+    </section>
+    <footer><span><svg aria-hidden="true"><use href="#lock"/></svg>Fayl faqat shu brauzerda tahlil qilinadi.</span><button id="sample">Namuna CSV faylini olish</button></footer>
+  </main>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="line"><h2 id="info-title">Mezon qo‘llanmasi</h2><button id="closeBtn" aria-label="Yopish"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <p>Namuna 200 ta sun’iy xabardan iborat. 1 — spam, 0 — oddiy xabar. O‘z modelingizni tahlil qilish uchun UTF-8 CSV fayl tanlang. Birinchi ustun haqiqiy sinf, ikkinchisi modelning 1-sinf uchun bergan balli.</p>
+    <pre>label,score
+1,0.92
+0,0.48</pre>
+    <p>0 dan 1 gacha ball, ko‘pi bilan 8 kasr xonasi. 50 000 tagacha yozuv va 2 MiB gacha fayl qabul qilinadi.</p>
+    <p>Grafikni bosing yoki slayderni strelkalar bilan suring. <b>Precision</b> ijobiy bashoratlarning qanchasi to‘g‘ri, <b>recall</b> haqiqiy ijobiylarning qanchasi topilganini bildiradi. <b>F1</b> ularning garmonik o‘rtachasi. <b>Accuracy</b> barcha to‘g‘ri bashoratlar ulushi. Hisoblab bo‘lmagan qiymat o‘rnida chiziqcha turadi.</p>
+    <p><b>TP</b> va <b>TN</b> to‘g‘ri topilgan 1 va 0 sinflaridir. <b>FP</b> ortiqcha belgilangan, <b>FN</b> esa o‘tkazib yuborilgan ijobiy holatdir. CSV yuklash tanlangan turdagi barcha xatolarni asl satr raqamlari bilan saqlaydi.</p>
+    <p>Chegarani validatsiya to‘plamida tanlang. Yakuniy natijani boshqa sinov faylida shu chegarani o‘zgartirmay tekshiring. Har yangi fayl ochilganda joriy chegara saqlanadi.</p>
+  </dialog>
+</body>
+</html>
