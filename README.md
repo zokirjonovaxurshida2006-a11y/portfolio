@@ -8,6 +8,7 @@ O‘zbek tilidagi matnlar, ma’lumotlar tahlili va kundalik vazifalar uchun kic
 
 | Sana | Loyiha | Vazifasi | Texnologiyalar |
 | --- | --- | --- | --- |
+| 2026-12-29 | [Ranglar](projects/2026-12-29-ranglar/) | Rasmdan asosiy ranglar va ularning ulushlarini ajratib, palitrani CSS fayliga saqlaydi. | JavaScript · K-means · Canvas |
 | 2026-12-28 | [Qiyos](projects/2026-12-28-qiyos/) | Ikki modelning o‘zbekcha nutqni tanish natijalarini solishtiradi va so‘z xatolarini ko‘rsatadi. | Python · NLP · WER |
 | 2026-12-27 | [Navbat](projects/2026-12-27-navbat/) | Bitta GPU uchun eng yuqori jami ball beradigan jadvalni topadi va majburiy so‘rov ta’sirini hisoblaydi. | Python · Dinamik dasturlash · JSON |
 | 2026-12-26 | [Mezon](projects/2026-12-26-mezon/) | Ikkita sinfli model uchun qaror chegarasini tanlashga yordam beradi va xato bashoratlarni CSV faylga chiqaradi. | JavaScript · F1 · SVG |

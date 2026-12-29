@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranglar — rasmdan rang palitrasi</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="palette.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true"></span>Ranglar</div>
+    <button id="reset">Namunaga qaytish</button>
+  </header>
+  <main>
+    <h1>Rasmdan rang palitrasi</h1>
+    <p class="intro">Rasm tanlang, asosiy ranglarni ajrating va loyihangizda ishlating.</p>
+    <div class="layout">
+      <section id="source" aria-label="Manba rasmi">
+        <div class="row">
+          <h2 id="name">Tog‘ ko‘li</h2>
+          <button id="choose" class="solid"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Rasm ochish</button>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div id="preview"></div>
+        <p id="hint">JPG, PNG yoki WebP faylini shu yerga tashlang · 12 MiB gacha</p>
+        <p id="error" role="alert" hidden></p>
+      </section>
+      <section aria-label="Rang palitrasi">
+        <div class="row">
+          <h2>Palitra</h2>
+          <label>Ranglar soni
+            <select id="count">
+              <option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+        </div>
+        <div id="strip" aria-hidden="true"></div>
+        <div id="list"></div>
+        <p id="notice" role="status"></p>
+        <div id="manual" hidden><label>HEX kodini nusxalang <input id="code" readonly></label></div>
+        <button class="solid" id="save"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSS faylini yuklash</button>
+      </section>
+    </div>
+    <footer><span>Hisoblash brauzerda bajariladi. Rasm serverga yuborilmaydi.</span><span>K-means · RGB</span></footer>
+  </main>
+</body>
+</html>
