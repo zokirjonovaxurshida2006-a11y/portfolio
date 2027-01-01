@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belgi · Brauzer sinovlari</title>
+<style>
+  body { font: 16px/1.6 system-ui; margin: 24px; color: #24324e }
+  iframe { border: 1px solid #ccc; height: 760px }
+  .pass { color: #086747 }
+  .fail { color: #ac2d20 }
+</style>
+<h1>Belgi · Brauzer sinovlari</h1>
+<p id="summary" role="status">Sinovlar bajarilmoqda…</p>
+<ol id="report"></ol>
+<iframe title="Sinov muharriri" width="1000"></iframe>
+<script>
+"use strict";
+const frame = document.querySelector("iframe");
+const summary = document.getElementById("summary");
+let passed = 0, total = 0;
+function check(name, success) {
+  const li = document.createElement("li");
+  li.textContent = (success ? "✓ " : "✗ ") + name;
+  li.className = success ? "pass" : "fail";
+  document.getElementById("report").append(li);
+  total++;
+  if (success) passed++;
+}
+frame.onload = () => {
+  try {
+    const doc = frame.contentDocument;
+    const get = id => doc.getElementById(id);
+    const word = i => get("sentence").children[i];
+    const click = id => get(id).click();
+    const key = (el, key, opts = {}) => el.dispatchEvent(
+      new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...opts }));
+    check("Namuna", get("total").textContent === "3" && get("progress").value === 1);
+    for (const width of [320, 390, 768, 1024, 1366]) {
+      frame.width = width;
+      check(width + " px da gorizontal siljish yo‘q",
+        doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+    }
+    frame.width = 390;
+    click("openInput");
+    get("format").value = "jsonl";
+    get("input").value = "{";
+    click("submit");
+    check("Xato satr joriy ishga ta’sir qilmaydi",
+      get("error").textContent.includes("1-satr") && get("progress").max === 6);
+    get("format").value = "txt";
+    get("input").value = "🌿 Ziyo Lab Farg‘ona shahrida.\n<b>Matn</b>\n" + "a".repeat(500);
+    click("submit");
+    check("Yuklash", get("progress").max === 3 && !get("inputDialog").open);
+    click("openOutput");
+    check("Tasdiqsiz BIO yopiq", get("bio").disabled);
+    get("outputDialog").close();
+    word(1).focus();
+    key(word(1), "ArrowRight", { shiftKey: true });
+    key(word(2), "3");
+    check("Fokusdagi so‘zdan tanlash va Unicode oraliq",
+      get("list").querySelector("strong")?.textContent === "Ziyo Lab" &&
+      get("list").querySelector("code")?.textContent === "[2, 10)");
+    word(3).click();
+    doc.querySelector('.palette [data-label="LOC"]').click();
+    check("Joyni belgilash", get("total").textContent === "2" && word(3).dataset.label === "LOC");
+    word(1).click();
+    key(word(1), "Delete");
+    check("O‘chirish", get("total").textContent === "1");
+    key(word(1), "z", { ctrlKey: true });
+    check("Qaytarish", get("total").textContent === "2");
+    key(word(0), "Enter", { ctrlKey: true });
+    check("Tasdiqlash va keyingi gapga o‘tish",
+      get("progress").value === 1 && get("jump").value === "1");
+    check("HTML oddiy matn sifatida qoladi", !get("sentence").querySelector("b") &&
+      get("sentence").textContent === "<b>Matn</b>");
+    click("openOutput");
+    check("BIO va JSONL soni", get("bio").textContent.includes("1 ta") &&
+      !get("bio").disabled && get("jsonl").textContent.includes("3 ta"));
+    get("outputDialog").close();
+    click("prev");
+    get("list").querySelector("button").click();
+    check("Tahrirdan so‘ng tasdiq bekor bo‘ladi", get("progress").value === 0);
+    word(1).click();
+    word(2).click();
+    key(word(2), "3");
+    check("Ikki bosishda tanlash", get("list").querySelector("strong").textContent === "Ziyo Lab");
+    get("jump").value = "2";
+    get("jump").dispatchEvent(new Event("change"));
+    check("Uzun so‘z telefonda sig‘adi", doc.documentElement.scrollWidth <= doc.documentElement.clientWidth);
+    summary.textContent = passed + " / " + total + " ta sinovdan o‘tdi.";
+    summary.className = total === passed ? "pass" : "fail";
+  } catch (err) {
+    summary.textContent = "Sinov to‘xtadi. Mahalliy HTTP server orqali oching. " + err.message;
+    summary.className = "fail";
+  }
+};
+frame.src = "index.html";
+</script>
+</html>

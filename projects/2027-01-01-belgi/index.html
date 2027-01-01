@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Belgi · O‘zbekcha NER muharriri</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 15h6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10c4-7 16-6 16 2a7 7 0 0 1-7 7H8"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="office" viewBox="0 0 24 24"><path d="M4 21V3h11v18m0-12h5v12M2 21h20M8 7h3M8 11h3M8 15h3"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m4 0h1m-7 3h1"/></symbol>
+  <symbol id="pointer" viewBox="0 0 24 24"><path d="M5 4 20 11l-6 2-2 7zM3 14l-1 2m12-12 2-2m2 15 3 3"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 8 3v6q0 6-8 11-8-5-8-11V5q4-1 8-3Z M8 12l3 3 5-6"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4h9l9 9-8 8-10-9Z"/><circle cx="8" cy="9" r="1.1"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5c45dc"/>
+        <path d="M14 10h-4v20h4m12-20h4v20h-4" stroke="white" stroke-width="2.5"/>
+        <path fill="white" d="m20 12 2.2 5.8L27 20l-4.8 2.2L20 28l-2.2-5.8L13 20l4.8-2.2Z"/>
+      </svg>Belgi
+    </div>
+    <span class="descriptor">O‘zbekcha NER muharriri</span>
+    <button id="openInput"><svg><use href="#upload"/></svg>Matn kiritish</button>
+    <button id="openOutput" class="primary"><svg><use href="#download"/></svg>Eksport</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <h1>Matnni belgilash</h1><span id="source" class="badge">Namuna</span>
+    <button class="plain" id="keys"><svg><use href="#key"/></svg>Tugmalar</button>
+  </div>
+  <div class="layout">
+    <aside class="card">
+      <div class="bar"><h2>Gaplar</h2><span id="count"></span></div>
+      <progress id="progress" aria-label="Tasdiqlangan gaplar"></progress>
+      <nav id="rows" aria-label="Gap tanlash"></nav>
+      <label class="mobile" for="jump">Gap tanlang</label>
+      <select class="mobile" id="jump"></select>
+    </aside>
+    <div class="work">
+      <section class="card editor" aria-label="Muharrir">
+        <div class="bar top">
+          <h2 id="current"></h2><span class="badge" id="state"></span>
+          <button id="back" class="plain" title="Oxirgi o‘zgarishni qaytarish (Ctrl + Z)" aria-label="Ortga qaytarish"><svg><use href="#undo"/></svg><span>Qaytarish</span></button>
+          <button class="square" id="prev" aria-label="Oldingi gap"><svg><use href="#left"/></svg></button>
+          <button class="square" id="next" aria-label="Keyingi gap"><svg><use href="#right"/></svg></button>
+        </div>
+        <div id="sentence" role="group" aria-label="So‘zlar" aria-describedby="hint"></div>
+        <div class="hint"><svg><use href="#pointer"/></svg><span id="hint">So‘zni tanlang. Birikma uchun avval birinchi, keyin oxirgi so‘zni bosing.</span></div>
+        <div class="palette" role="group" aria-label="Belgi turini tanlang">
+          <button data-label="PER"><svg><use href="#person"/></svg>Shaxs<kbd>1</kbd></button>
+          <button data-label="LOC"><svg><use href="#pin"/></svg>Joy<kbd>2</kbd></button>
+          <button data-label="ORG"><svg><use href="#office"/></svg>Tashkilot<kbd>3</kbd></button>
+          <button data-label="DATE"><svg><use href="#calendar"/></svg>Sana<kbd>4</kbd></button>
+        </div>
+        <div class="bar tools">
+          <button class="plain" id="reset"><svg><use href="#close"/></svg>Tanlovni bekor qilish</button>
+          <button id="approve" class="primary"><svg><use href="#check"/></svg><span></span></button>
+        </div>
+      </section>
+      <section class="card annotations">
+        <div class="bar"><svg><use href="#tag"/></svg><h2>Belgilar</h2><span class="badge" id="total"></span><small>Kod nuqtalari [boshi, oxiri)</small></div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+  <footer><svg><use href="#shield"/></svg>Matn qurilmangizda qoladi. Ishni davom ettirish uchun sahifani yopishdan oldin JSONL faylini saqlang.</footer>
+</main>
+<div id="status" role="status" aria-live="polite"></div>
+<dialog id="inputDialog" aria-labelledby="inputTitle">
+  <form id="inputForm">
+    <div class="bar"><h2 id="inputTitle">Matn kiritish</h2><button type="button" class="plain dismiss" aria-label="Yopish"><svg><use href="#close"/></svg></button></div>
+    <label for="format">Kiritish formati</label>
+    <select id="format"><option value="txt">Oddiy matn · har satrda bitta gap</option><option value="jsonl">JSONL · saqlangan ishni ochish</option></select>
+    <label for="file">UTF-8 faylni tanlang yoki pastga matn yozing</label>
+    <input id="file" type="file" accept=".txt,.jsonl">
+    <textarea rows="6" id="input" aria-label="Matn" placeholder="Masalan, Toshkent — O‘zbekiston poytaxti." spellcheck="false"></textarea>
+    <p>500 tagacha gap, har biri ko‘pi bilan 500 belgi. Yuklash joriy ishni almashtiradi. Kerakli nusxani oldin eksport qiling.</p>
+    <div role="alert" id="error"></div>
+    <div class="bar"><button type="button" id="example">Namunani ochish</button><button id="submit" class="primary">Yuklash</button></div>
+  </form>
+</dialog>
+<dialog id="outputDialog" aria-labelledby="outputTitle">
+  <div class="bar"><h2 id="outputTitle">Eksport</h2><button class="plain dismiss" aria-label="Yopish"><svg><use href="#close"/></svg></button></div>
+  <p>JSONL barcha gaplar va ularning holatini saqlaydi. Uni «Matn kiritish» orqali yana ochishingiz mumkin.</p>
+  <button id="jsonl" class="primary"></button>
+  <p>BIO jadvalida faqat tasdiqlangan gaplar bo‘ladi. Har satrda bitta token va uning yorlig‘i yoziladi.</p>
+  <button id="bio"></button>
+</dialog>
+<dialog id="keyDialog" aria-labelledby="keyTitle">
+  <div class="bar"><h2 id="keyTitle">Klaviatura yordamida</h2><button class="plain dismiss" aria-label="Yopish"><svg><use href="#close"/></svg></button></div>
+  <dl>
+    <dt>↑ yoki ↓</dt><dd>Gaplar ro‘yxatida yurish</dd>
+    <dt>Tab, keyin ← yoki →</dt><dd>So‘zga o‘tish</dd>
+    <dt>Enter yoki Bo‘sh joy</dt><dd>Tanlash yoki oraliqni tugatish</dd>
+    <dt>Shift + ← yoki →</dt><dd>Tanlovni kengaytirish</dd>
+    <dt>1 / 2 / 3 / 4</dt><dd>Shaxs, joy, tashkilot, sana</dd>
+    <dt>Esc</dt><dd>Tanlovni bekor qilish</dd>
+    <dt>Delete</dt><dd>Tanlangan belgini o‘chirish</dd>
+    <dt>Ctrl + Z</dt><dd>Oxirgi amalni qaytarish</dd>
+    <dt>Ctrl + Enter</dt><dd>Gapni tasdiqlash</dd>
+  </dl>
+  <p>Belgi turini o‘zgartirish uchun belgilangan so‘zni va yangi turni tanlang. Belgisiz gaplarni ham tasdiqlash mumkin.</p>
+</dialog>
+</body>
+</html>
