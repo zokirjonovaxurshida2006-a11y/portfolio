@@ -8,6 +8,7 @@ O‘zbek tilidagi matnlar, ma’lumotlar tahlili va kundalik vazifalar uchun kic
 
 | Sana | Loyiha | Vazifasi | Texnologiyalar |
 | --- | --- | --- | --- |
+| 2027-01-02 | [Tavsiya](projects/2027-01-02-tavsiya/) | Tugatilgan darslarga qarab keyingi darslarni tavsiya qiladi va natijani ommaboplik usuli bilan solishtiradi. | Python · Hamkorlikdagi filtrlash · Recall@K |
 | 2027-01-01 | [Belgi](projects/2027-01-01-belgi/) | O‘zbekcha matndagi nom va sanalarni qo‘lda belgilash, JSONL va BIO formatlarida saqlash imkonini beradi. | JavaScript · NLP · NER |
 | 2026-12-31 | [Sukut](projects/2026-12-31-sukut/) | WAV yozuvini sukut joylaridan bo‘laklarga ajratib, vaqtlarini CSV faylga yozadi. | Python · PCM · RMS |
 | 2026-12-30 | [Talab](projects/2026-12-30-talab/) | Savdo tarixi bo‘yicha uchta usulni solishtirib, keyingi yetti kunlik sotuvni prognoz qiladi. | Python · Vaqt qatorlari · MAE |
